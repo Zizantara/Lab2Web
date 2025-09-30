@@ -2,6 +2,7 @@
 
 1. Membuat dokumen HTML
 
+Code :
 ```
 <!DOCTYPE html>
 <html lang="en">
@@ -27,3 +28,49 @@
 </body>
 </html>
 ```
+Hasil :
+<img src="h1.png">
+
+2. Mendeklarasikan CSS Internal 
+
+Code :
+```
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        header {
+            min-height: 80px;
+            border-bottom: 1px solid #77CCEF;
+        }
+        h1{
+            font-size: 24px;
+            color: #0F189F;
+            text-align: center;
+            padding: 20px 10px;
+        }
+        h1 i {
+            color: #6d6a6b;
+        }
+    </style>
+</head>
+```
+Hasil :
+<img src="h2.png">
+
+3. Menambahkan Inline CSS
+
+Code :
+```
+<p style="text-align: center; color: #ccd8e4;">Kami sedang belajar HTML dan CSS dasar pada matakuliah <b>Pemograman Web</b> di <i>Universitas Pelita Bangsa</i>. Pelajaran pertama yang kami dapat adalah membuat tampilan web sederhana dalam rangka mengenla tag-tag dasar HTML dan CSS.</p>
+```
+Hasil :
+<img src="h3.png">
+
+4. Membuat CSS Eksternal 
+
+Code: 
