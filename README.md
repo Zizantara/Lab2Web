@@ -165,3 +165,96 @@ padding: 10px;
 - Perpaduan warna biru, merah, dan putih membuat konten lebih hidup.
 Hasil :
 <img src="/img/h5.png">
+
+# PEERTANYAAN DAN TUGAS
+1. Lakukan eksperimen dengan mengubah dan menambah properti dan nilai pada kode CSS
+dengan mengacu pada CSS Cheat Sheet yang diberikan pada file terpisah dari modul ini.
+
+```
+h1 {
+    color: blue;           /* mengubah warna teks */
+    font-size: 36px;       /* mengubah ukuran font */
+    text-align: center;    /* meratakan teks ke tengah */
+    background-color: yellow; /* memberi latar belakang */
+    border: 2px solid red; /* memberi garis tepi */
+    }
+```
+Hasil : 
+<img src="/img/t1.png"> 
+
+2. Apa perbedaan pendeklarasian CSS elemen `h1 {...}` dengan `#intro h1 {...}`? berikan
+penjelasannya!
+
+- `h1 {...}`
+    → Selector ini berlaku untuk semua elemen `<h1>` di halaman.
+- `#intro h1 {...}`
+    → Selector ini berlaku hanya untuk elemen `<h1>` yang berada di dalam elemen dengan `id="intro"`.
+
+```
+<h1>Judul Umum</h1>
+
+<div id="intro">
+  <h1>Judul di Intro</h1>
+</div>
+```
+```
+h1 {
+  color: blue;
+}
+#intro h1 {
+  color: red;
+}
+
+```
+Hasil :
+<img src="/img/t2.png">
+
+3. Apabila ada deklarasi CSS secara internal, lalu ditambahkan CSS eksternal dan inline CSS pada
+elemen yang sama. Deklarasi manakah yang akan ditampilkan pada browser? Berikan
+penjelasan dan contohnya!
+
+👉 Prioritas CSS (CSS Specificity + urutan):
+- Inline CSS (paling kuat) → ditulis langsung di atribut `style` pada elemen.
+- Internal CSS (di `<style>` dalam `<head>`).
+- Eksternal CSS (file `.css` yang dihubungkan).
+
+Contoh :
+```
+<head>
+  <!-- Eksternal CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Internal CSS -->
+  <style>
+    p { color: green; }
+  </style>
+</head>
+<body>
+  <p style="color: red;">Halo Dunia</p>
+</body>
+```
+Jika di `style.css` ada:
+```
+p { color: blue; }
+```
+
+4. Pada sebuah elemen HTML terdapat ID dan Class, apabila masing-masing selector tersebut
+terdapat deklarasi CSS, maka deklarasi manakah yang akan ditampilkan pada browser?
+Berikan penjelasan dan contohnya! `( <p id="paragraf-1" class="text-paragraf"> )`
+
+👉 Aturan prioritas CSS berdasarkan specificity:
+- ID (`#id`) lebih kuat daripada
+- Class (`.class`), lebih kuat daripada
+- Selector elemen (`p`, `h1`, dll.)
+
+contoh :
+```
+<p id="paragraf-1" class="text-paragraph">Halo Dunia</p>
+```
+```
+p { color: blue; }                 /* elemen */
+.text-paragraph { color: green; }  /* class */
+#paragraf-1 { color: red; }        /* id */
+```
+
+Hasil: Teks akan berwarna merah, karena selector `#id` memiliki prioritas lebih tinggi dibanding `.class` atau elemen.
